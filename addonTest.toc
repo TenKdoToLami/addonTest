@@ -3,4 +3,5 @@
 ## SavedVariables: AddonTestDB
 storage.lua
 core.lua
+shadowPriest.lua
 commands.lua

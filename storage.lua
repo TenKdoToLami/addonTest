@@ -11,5 +11,6 @@ AddonTest.SpellIcons = {
     Shadowfiend     = "Interface\\Icons\\Spell_Shadow_Shadowfiend",
     VampiricEmbrace = "Interface\\Icons\\Spell_shadow_UnsummonBuilding",
     InnerFire       = "Interface\\Icons\\Spell_Holy_InnerFire",
-    ShadowWordDeath = "Interface\\Icons\\Spell_Shadow_DemonicFortitude"
+    ShadowWordDeath = "Interface\\Icons\\Spell_Shadow_DemonicFortitude",
+    ShadowForm      = "Interface\\Icons\\Spell_shadow_shadowform"
 }

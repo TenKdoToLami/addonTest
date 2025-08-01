@@ -44,6 +44,13 @@ eventFrame:SetScript("OnEvent", function(self, event, arg1)
             AddonTestDB.stopFlag = true
         end
 
+        if AddonTestDB.humanFactor == nil then
+            AddonTestDB.humanFactor = 0.020
+        end
+
+        if AddonTestDB.lowMana == nil then
+            AddonTestDB.lowMana = 0.50
+        end
 
         -- Resumes last state
         if not AddonTestDB.stopFlag then
@@ -71,9 +78,8 @@ function CreateSpellFrame()
     NextSpellFrame = CreateFrame("Frame", "SpellSuggester", UIParent)
 
     -- Load saved size or default to 50x50
-    local width = AddonTestDB.frameWidth or 50
-    local height = AddonTestDB.frameHeight or 50
-    NextSpellFrame:SetSize(width, height)
+    local frameSize = AddonTestDB.frameSize or 50
+    NextSpellFrame:SetSize(frameSize, frameSize)
 
     -- Load saved position or default to center
     local x = AddonTestDB.frameX or 0
@@ -82,7 +88,7 @@ function CreateSpellFrame()
 
     NextSpellFrame.texture = NextSpellFrame:CreateTexture(nil, "BACKGROUND")
     NextSpellFrame.texture:SetAllPoints()
-    NextSpellFrame.texture:SetTexture(SpellIcons.VampiricEmbrace)
+    --NextSpellFrame.texture:SetTexture(SpellIcons.VampiricEmbrace)
 
     NextSpellFrame:SetMovable(true)
     NextSpellFrame:EnableMouse(true)
@@ -100,8 +106,7 @@ function CreateSpellFrame()
         local point, _, _, x, y = self:GetPoint()
         AddonTestDB.frameX = x
         AddonTestDB.frameY = y
-        AddonTestDB.frameWidth = self:GetWidth()
-        AddonTestDB.frameHeight = self:GetHeight()
+        AddonTestDB.frameSize = self:GetWidth()
     end)
 
 
@@ -109,7 +114,7 @@ function CreateSpellFrame()
     NextSpellFrame:SetScript("OnUpdate", function(self, elapsed)
         if AddonTestDB.stopFlag then return end
         elapsedTotal = elapsedTotal + elapsed
-        -- logic here
+        NextSpellFrame.texture:SetTexture(AddonTest.RunLogic())
     end)
 end
 
