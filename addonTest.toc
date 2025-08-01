@@ -1,7 +1,6 @@
 ## Interface: 30300
 ## Title: addonTest
 ## SavedVariables: AddonTestDB
-
+storage.lua
 core.lua
 commands.lua
-storage.lua

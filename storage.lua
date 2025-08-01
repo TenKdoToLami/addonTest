@@ -1,6 +1,8 @@
 print("storage.lua loaded")
 
-local SpellIcons = {
+AddonTest = addonTest or {}
+
+AddonTest.SpellIcons = {
     VampiricTouch   = "Interface\\Icons\\Spell_Holy_Stoicism",
     DevouringPlague = "Interface\\Icons\\Spell_Shadow_DevouringPlague",
     ShadowWordPain  = "Interface\\Icons\\Spell_Shadow_ShadowWordPain",
