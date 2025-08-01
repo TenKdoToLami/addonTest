@@ -1,11 +1,11 @@
 print("commands.lua loaded")
 
 SLASH_ADDONTEST1 = "/test"
-
 SlashCmdList["ADDONTEST"] = function(msg)
-    if RunTest then
-        RunTest()
-    else
-        print("RunTest not found")
-    end
+    PrintTestMessage()
+end
+
+SLASH_TESTMESSAGE1 = "/testmessage"
+SlashCmdList["TESTMESSAGE"] = function(msg)
+    SetTestMessage(msg)
 end
