@@ -20,21 +20,47 @@ end
 
 
 function SetTestMessage(msg)
-    if not AddonTestDB then
-        AddonTestDB = {}
-    end
-
     AddonTestDB.savedMessage = msg
     print("Message saved:", msg)
 end
 
 
 ----------------------------------------------------------------------------
+------------------------    Addon start up  --------------------------------
+----------------------------------------------------------------------------
+
+
+local eventFrame = CreateFrame("Frame")
+eventFrame:RegisterEvent("ADDON_LOADED")
+eventFrame:SetScript("OnEvent", function(self, event, arg1)
+    if arg1 == "addonTest" then  -- your addon's folder name, case sensitive
+        -- Ensure AddonTestDB exists
+        if not AddonTestDB then
+            AddonTestDB = {}
+        end
+
+
+        if AddonTestDB.stopFlag == nil then
+            AddonTestDB.stopFlag = true
+        end
+
+
+        -- Resumes last state
+        if not AddonTestDB.stopFlag then
+            StartRepeating()
+        end
+
+
+        self:UnregisterEvent("ADDON_LOADED")
+    end
+end)
+
+
+----------------------------------------------------------------------------
 ------------------------    Core Addon Loop   ------------------------------
 ----------------------------------------------------------------------------
 
-local NextSpellFrame = nill
-local stopAddonFlag = true  -- true = stopped, false = running
+local NextSpellFrame = nil
 local elapsedTotal = 0
 local interval = 0.2  -- 200ms (0.2 seconds)
 
@@ -43,8 +69,16 @@ function CreateSpellFrame()
     if NextSpellFrame then return end  -- already created
 
     NextSpellFrame = CreateFrame("Frame", "SpellSuggester", UIParent)
-    NextSpellFrame:SetSize(50, 50)
-    NextSpellFrame:SetPoint("CENTER")
+
+    -- Load saved size or default to 50x50
+    local width = AddonTestDB.frameWidth or 50
+    local height = AddonTestDB.frameHeight or 50
+    NextSpellFrame:SetSize(width, height)
+
+    -- Load saved position or default to center
+    local x = AddonTestDB.frameX or 0
+    local y = AddonTestDB.frameY or 0
+    NextSpellFrame:SetPoint("CENTER", UIParent, "CENTER", x, y)
 
     NextSpellFrame.texture = NextSpellFrame:CreateTexture(nil, "BACKGROUND")
     NextSpellFrame.texture:SetAllPoints()
@@ -53,18 +87,30 @@ function CreateSpellFrame()
     NextSpellFrame:SetMovable(true)
     NextSpellFrame:EnableMouse(true)
     NextSpellFrame:RegisterForDrag("LeftButton")
-    NextSpellFrame:SetScript("OnDragStart", NextSpellFrame.StartMoving)
-    NextSpellFrame:SetScript("OnDragStop", NextSpellFrame.StopMovingOrSizing)
+    NextSpellFrame:SetClampedToScreen(true)
 
-
-    NextSpellFrame:SetScript("OnUpdate", function(self, elapsed)
-        if stopAddonFlag then
-            return
-        end
-        elapsedTotal = elapsedTotal + elapsed
-        --rint("test", elapsedTotal)
+    -- Save position and size when dragging stops
+    NextSpellFrame:SetScript("OnDragStart", function(self)
+        self:StartMoving()
     end)
 
+
+    NextSpellFrame:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, _, x, y = self:GetPoint()
+        AddonTestDB.frameX = x
+        AddonTestDB.frameY = y
+        AddonTestDB.frameWidth = self:GetWidth()
+        AddonTestDB.frameHeight = self:GetHeight()
+    end)
+
+
+    -- OnUpdate logic
+    NextSpellFrame:SetScript("OnUpdate", function(self, elapsed)
+        if AddonTestDB.stopFlag then return end
+        elapsedTotal = elapsedTotal + elapsed
+        -- logic here
+    end)
 end
 
 function DestroySpellFrame()
@@ -77,14 +123,16 @@ function DestroySpellFrame()
     NextSpellFrame = nil
 end
 
+
 function StartRepeating()
-    stopAddonFlag = false
+    AddonTestDB.stopFlag = false
     CreateSpellFrame()
     print("Started addon.")
 end
 
+
 function StopRepeating()
-    stopAddonFlag = true
+    AddonTestDB.stopFlag = true
     DestroySpellFrame()
     print("Stopped addon.")
 end

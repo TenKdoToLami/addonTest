@@ -10,12 +10,12 @@ SlashCmdList["TESTMESSAGE"] = function(msg)
     SetTestMessage(msg)
 end
 
-SLASH_STARTTEST1 = "/starttestaddon"
+SLASH_STARTTEST1 = "/start"
 SlashCmdList["STARTTEST"] = function()
     StartRepeating()
 end
 
-SLASH_STOPTEST1 = "/stoptestaddon"
+SLASH_STOPTEST1 = "/stop"
 SlashCmdList["STOPTEST"] = function()
     StopRepeating()
 end
