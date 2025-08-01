@@ -1,0 +1,4 @@
+## Interface: 30300
+## Title: addonTest
+core.lua
+commands.lua
